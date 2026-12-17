@@ -1,0 +1,40 @@
+{
+	"name": "@savvy-web/silk-scenario-private",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Silk scenario test repository: markdown and a private package.json, nothing publishable.",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/savvy-web/silk-scenario-private.git"
+	},
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"lint": "biome check --max-diagnostics=none",
+		"lint:fix": "biome check --write --max-diagnostics=none",
+		"lint:md": "markdownlint-cli2 --config ./lib/configs/.markdownlint-cli2.jsonc",
+		"lint:md:fix": "markdownlint-cli2 --config ./lib/configs/.markdownlint-cli2.jsonc --fix",
+		"prepare": "husky"
+	},
+	"devDependencies": {
+		"@savvy-web/silk": "catalog:silk",
+		"@types/node": "^26.6.0"
+	},
+	"engines": {
+		"node": ">=24.11.0"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.29.0",
+			"onFail": "download"
+		},
+		"runtime": [
+			{
+				"name": "node",
+				"version": "26.14.0",
+				"onFail": "ignore"
+			}
+		]
+	}
+}
